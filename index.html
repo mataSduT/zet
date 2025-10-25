@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>ZET Kebap - Turkish Food</title>
+<link rel="icon" href="zet.png" type="image/png">
+<style>
+:root{
+  --red:#366e9c;
+  --dark:#0a0a0a;
+  --white-opa: rgba(255,255,255,0.92);
+  --accent: rgba(255,255,255,0.1);
+  --cta-bg: #0f0f0f;
+}
+
+/* ===== Fundal cu iconite ===== */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  background-color: #0a0a0a;
+  color: rgba(255,255,255,0.9);
+  background-image: url('data:image/svg+xml;utf8,\
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">\
+  <rect width="100%" height="100%" fill="%230a0a0a"/>\
+  <path d="M40 40 l30 60 l-60 0 z" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/>\
+  <path d="M130 50 q20 -12 40 0 q2 8 -40 8 q-38 0 -40 -8 z" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/>\
+  <path d="M40 150 q10 -22 30 0 q-10 22 -30 0z" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/>\
+  <path d="M160 120 l-4 -30 l4 -20 l12 -4 l12 4 l4 20 l-4 30 z" stroke="rgba(255,255,255,0.05)" fill="none" stroke-width="2"/>\
+</svg>');
+  background-repeat: repeat;
+  background-attachment: fixed;
+  background-size: 180px 180px;
+}
+
+/* ===== Header ===== */
+header{
+  text-align:center;
+  padding:25px 10px;
+}
+header img{
+  height:150px;
+  width: 350px; 
+  display:inline-block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,0.6));
+}
+
+/* ===== Hero ===== */
+.hero{
+  max-width:900px;
+  margin:60px auto;
+  text-align:center;
+  padding:30px;
+  border-radius:20px;
+  background: rgba(255,255,255,0.02);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.hero h2{
+  font-size:2.6rem;
+  color:var(--white-opa);
+  margin-bottom:10px;
+}
+.hero p{
+  font-size:1.3rem;
+  color:rgba(255,255,255,0.85);
+  margin-bottom:30px;
+}
+.cta-row{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:20px;
+}
+.app-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background: var(--cta-bg);
+  border:2px solid rgba(255,255,255,0.05);
+  padding:12px 18px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  transition:transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.6);
+}
+.app-btn img{
+  height:28px;
+  filter: brightness(0) invert(1);
+}
+.app-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.7);
+}
+.program{
+  margin-top:15px;
+  font-size:1.1rem;
+  color:rgba(255,255,255,0.85);
+}
+
+/* ===== Tabs ===== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.tab-btn {
+  background: rgba(255,255,255,0.05);
+  border: none;
+  padding: 10px 20px;
+  color: white;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.tab-btn.active {
+  background: var(--red);
+}
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* ===== Meniu ===== */
+.menu {
+  max-width: 1000px;
+  margin: 40px auto 80px auto;
+  padding: 20px;
+  background: rgba(255,255,255,0.02);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  color: rgba(255,255,255,0.9);
+}
+.menu h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+  color: var(--white-opa);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.menu-item {
+  background: rgba(255,255,255,0.02);
+  border-radius: 15px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+.menu-item img {
+  width: 100%;
+  max-height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.menu-item h3 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+  color: var(--white-opa);
+}
+.menu-item p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+}
+
+/* ===== Responsive ===== */
+@media(max-width:600px){
+  .hero h2 { font-size:2rem; }
+  .hero p { font-size:1.1rem; }
+  .menu-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="zetkebap.png" alt="ZET Kebap Logo">
+</header>
+
+<section class="hero">
+  <h2>Bun venit la ZET Kebap</h2>
+  <p>Savurează cele mai delicioase shaorma, kebap, pizza și burgeri! 🍔🌯🍕  
+  Rapid, proaspăt și gata să îți încânte papilele gustative!</p>
+  <div class="cta-row">
+    <a class="app-btn" href="https://www.glovoapp.com/ro/" target="_blank">
+      <img src="https://cdn.dribbble.com/userupload/30654394/file/still-6f1d3eac50d60e5c53b454e348fe353b.png" alt="Glovo"> Glovo
+    </a>
+    <a class="app-btn" href="https://bolt.eu/ro/food" target="_blank">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHX5mGJpYs9qXLd08ciTj8wLoCgjnsyic85w&s" alt="Bolt"> Bolt
+    </a>
+    <a class="app-btn" href="https://wolt.com/ro" target="_blank">
+      <img src="https://d21buns5ku92am.cloudfront.net/69274/images/392254-06b21419-d6d8-4fd1-ae80-4d6aa7434048_logo-5bc0ff-medium-1622463718.jpeg" alt="Wolt"> Wolt
+    </a>
+  </div>
+  <div class="program">
+    <strong>Program:</strong> Luni - Duminică • 11:00 - 23:45
+  </div>
+</section>
+
+<section class="menu">
+  <h2>Meniu</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="toate">Toate Produsele</button>
+    <button class="tab-btn" data-tab="shaorma">Shaorma</button>
+    <button class="tab-btn" data-tab="kebap">Kebap</button>
+  </div>
+
+  <!-- TOATE PRODUSELE -->
+  <div class="tab-content active" id="toate">
+    <div class="menu-grid">
+      <!-- SHAORMA -->
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Pui">
+        <h3>Shaworma Mare Pui</h3>
+        <p>Carne kebap pui 150 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 670 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Vita">
+        <h3>Shaworma Mare Vita</h3>
+        <p>Carne kebap vită 130 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 650 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Mixt">
+        <h3>Shaworma Mare Mixt</h3>
+        <p>Carne kebap pui/vită 150 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, ketchup/ sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 670 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Pui">
+        <h3>Shaworma Mică Pui</h3>
+        <p>Carne kebap pui 120 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 495 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Vita">
+        <h3>Shaworma Mică Vita</h3>
+        <p>Carne kebap vită 100 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 475 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Mixt">
+        <h3>Shaworma Mică Mixt</h3>
+        <p>Carne kebap pui/vită 120 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 495 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma cu Crispy">
+        <h3>Shaworma cu Crispy</h3>
+        <p>Lipie, crispy piept pui 120 g (3 buc), cartofi pai, salată varză, castraveți murați, roșii, ceapă roșie, sos la alegere. Gramaj total 555 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma cu Falafel">
+        <h3>Shaworma cu Falafel</h3>
+        <p>Lipie, falafel 150 g (5 buc), cartofi pai, salată varză, castraveți murați, roșii, ceapă roșie, sos la alegere. Gramaj total 450 g</p>
+      </div>
+      <!-- KEBAP -->
+      <div class="menu-item">
+        <img src="https://www.wisermeats.com/cdn/shop/files/FB-IMG_1715899257442.jpg?v=1715899449" alt="Kebap">
+        <h3>Kebap</h3>
+        <p>Pui: Mică 20 Lei | Mare 22 Lei</p>
+        <p>Vită: Mică 24 Lei | Mare 26 Lei</p>
+        <p>Mixt: Mică 22 Lei | Mare 24 Lei</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHAORMA -->
+  <div class="tab-content" id="shaorma">
+    <div class="menu-grid">
+       <!-- SHAORMA -->
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Pui">
+        <h3>Shaworma Mare Pui</h3>
+        <p>Carne kebap pui 150 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 670 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Vita">
+        <h3>Shaworma Mare Vita</h3>
+        <p>Carne kebap vită 130 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 650 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mare Mixt">
+        <h3>Shaworma Mare Mixt</h3>
+        <p>Carne kebap pui/vită 150 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, ketchup/ sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 670 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Pui">
+        <h3>Shaworma Mică Pui</h3>
+        <p>Carne kebap pui 120 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 495 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Vita">
+        <h3>Shaworma Mică Vita</h3>
+        <p>Carne kebap vită 100 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 475 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma Mica Mixt">
+        <h3>Shaworma Mică Mixt</h3>
+        <p>Carne kebap pui/vită 120 g, lipie, cartofi pai, maioneză, zazichi, sos crispy, sos curry, sos picant, salată varză, castraveți murați, roșii, ceapă roșie. Gramaj total 495 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma cu Crispy">
+        <h3>Shaworma cu Crispy</h3>
+        <p>Lipie, crispy piept pui 120 g (3 buc), cartofi pai, salată varză, castraveți murați, roșii, ceapă roșie, sos la alegere. Gramaj total 555 g</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://imageproxy.wolt.com/assets/681492b5903413f8d4ccb0f9?w=600" alt="Shaworma cu Falafel">
+        <h3>Shaworma cu Falafel</h3>
+        <p>Lipie, falafel 150 g (5 buc), cartofi pai, salată varză, castraveți murați, roșii, ceapă roșie, sos la alegere. Gramaj total 450 g</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEBAP -->
+  <div class="tab-content" id="kebap">
+    <div class="menu-grid">
+      <div class="menu-item">
+        <img src="https://www.wisermeats.com/cdn/shop/files/FB-IMG_1715899257442.jpg?v=1715899449" alt="Kebap">
+        <h3>Kebap</h3>
+        <p>Pui: Mică 20 Lei | Mare 22 Lei</p>
+        <p>Vită: Mică 24 Lei | Mare 26 Lei</p>
+        <p>Mixt: Mică 22 Lei | Mare 24 Lei</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// Tabs
+var tabs = document.querySelectorAll('.tab-btn');
+var contents = document.querySelectorAll('.tab-content');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    contents.forEach(c => c.classList.remove('active'));
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
